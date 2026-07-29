@@ -1,35 +1,19 @@
-#include "stdio.h"
-#include "string.h"
-#include "stdlib.h"
-
-int main() {
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include <sys/stat.h>
 
 long get_file_size(const char *filename) {
-    FILE *fp = fopen(filename, "rb"); 
-    if (fp == NULL) {
-        return -1; 
-    }
-
-    // Move the file pointer to the end of the file
-    if (fseek(fp, 0L, SEEK_END) != 0) {
-        fclose(fp);
+    struct stat st;
+    if (stat(filename, &st) != 0) {
         return -1;
     }
-
-    // Get the current position (which equals the file size)
-    long size = ftell(fp);
-
-    fclose(fp);
-    return size;
+    return (long)st.st_size;
 }
+int main() {
+
   const char* file = "day7real.txt";
-
-  //Open the file
-  //Calculate a width by counting from start of file to first \n
-  //Calculate end of file by scanning until nul term
-  //Calculate height by div length / width
-  int length = 0;
-
+  long length = 0;
   length = get_file_size(file);
 
   if (length <= 0) {
@@ -56,11 +40,13 @@ long get_file_size(const char *filename) {
 
 rewind(day7fp);
 char grid[length+1];
+unsigned long long quantumTimelines[length] = {};
+
 int n = 0;
 
 int answer = 0;
 
-int c;                                  // int, NOT char — see below
+int c;
 while ((c = fgetc(day7fp)) != EOF) {
       grid[n] = c;
     n++;
@@ -70,25 +56,51 @@ grid[n] = '\0';
   
   printf("%s\n", grid);
 
-  for(int i = 0; i < length; i++){
-    if (grid[i] == 'S')
-    {
-      grid[i+width] = '|';
+  for(int i = width; i < length; i++){
+    if (grid[i-width] == 'S')
+    
+      grid[i] = '|';
+      quantumTimelines[i] = 1;
     }
-    if (grid[i] == '^' && grid[i-width] == '|'){
+
+    else if (grid[i] == '^' && grid[i-width] == '|'){
       grid[i+1] = '|';
       grid[i-1] = '|';
+      quantumTimelines[i+1] += quantumTimelines[i-width];
+      quantumTimelines[i-1] += quantumTimelines[i-width];
       answer++;
     }
-    if (grid[i-width] == '|' && grid[i] == '.'){
+
+    else if (grid[i-width] == '|'){
       grid[i] = '|';
+      quantumTimelines[i] += quantumTimelines[i-width];
     }
+
   }
 
 printf("%s\n", grid);
+
+  for (int i = 0; i < length; i++) {
+     if (i % width == 0) { printf("\n");}
+    if (quantumTimelines[i] != 0){
+    printf("%llu", quantumTimelines[i]);
+    }
+    else { 
+    putchar('.');
+    }
+  }
+  printf("\n");
+
+  unsigned long long answerb = 0;
+
+
+  for (int i = length-width; i < length; i++) {
+    answerb += quantumTimelines[i];
+  }
+
 printf("The answer for Part A: %d\n", answer);
+printf("The answer for Part B: %llu\n", answerb);
 
 
   return 0;
-
 }
