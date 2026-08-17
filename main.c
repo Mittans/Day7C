@@ -10,9 +10,15 @@ long get_file_size(const char *filename) {
     }
     return (long)st.st_size;
 }
-int main() {
+int main(int argc, char *argv[]) {
 
   const char* file = "day7real.txt";
+
+    if (argc > 1)
+    {
+    file = argv[1];
+    }
+
   long length = 0;
   length = get_file_size(file);
 
@@ -57,12 +63,11 @@ grid[n] = '\0';
   printf("%s\n", grid);
 
   for(int i = width; i < length; i++){
-    if (grid[i-width] == 'S')
+    if (grid[i-width] == 'S'){
     
       grid[i] = '|';
       quantumTimelines[i] = 1;
     }
-
     else if (grid[i] == '^' && grid[i-width] == '|'){
       grid[i+1] = '|';
       grid[i-1] = '|';
@@ -98,8 +103,8 @@ printf("%s\n", grid);
     answerb += quantumTimelines[i];
   }
 
-printf("The answer for Part A: %d\n", answer);
-printf("The answer for Part B: %llu\n", answerb);
+printf("Part A: %d\n", answer);
+printf("Part B: %llu\n", answerb);
 
 
   return 0;
