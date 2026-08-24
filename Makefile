@@ -1,6 +1,7 @@
 #Testing
 #Testing 2
-CC = gcc
+# Testing 4 
+GC = gcc
 
 run: main.c 
 	$(CC) main.c -o run
