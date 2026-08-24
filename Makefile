@@ -1,9 +1,11 @@
 CC = gcc
 
-MyProgram: main.c 
-	$(CC) main.c -o MyProgram
+run: main.c 
+	$(CC) main.c -o run
+
+.PHONY: clean
 
 clean:
-	rm -f MyProgram
+	rm -f run
 	rm -f *.o
 	rm -f *.out
