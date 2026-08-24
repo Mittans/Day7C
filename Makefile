@@ -1,3 +1,5 @@
+#Testing
+#Testing 2
 CC = gcc
 
 run: main.c 
@@ -9,3 +11,4 @@ clean:
 	rm -f run
 	rm -f *.o
 	rm -f *.out
+
