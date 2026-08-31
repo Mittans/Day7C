@@ -3,6 +3,9 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 
+
+blahlbahl
+
 long get_file_size(const char *filename) {
     struct stat st;
     if (stat(filename, &st) != 0) {
