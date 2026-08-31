@@ -4,7 +4,7 @@
 GC = gcc
 
 run: main.c 
-	$(CC) main.c -o run
+	$(GC) main.c -o run
 
 .PHONY: clean
 
