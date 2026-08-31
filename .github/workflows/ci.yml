@@ -18,8 +18,11 @@ jobs:
       - name: Build
         run: make         
  
-      - name: Run
-        run: ./run
+      - name: Run on sample
+        run: ./run day7.txt
+        
+      - name: Run on real input
+        run: ./run day7real.txt
  
       - name: Clean
         run: make clean
